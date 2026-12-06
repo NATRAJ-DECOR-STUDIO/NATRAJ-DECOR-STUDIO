@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Natraj Decor Studio</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--navy:#172554;--blue:#1d4ed8;--bg:#f4f6fb;--ink:#172033;--muted:#667085;--line:#e5eaf2;--white:#fff;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;letter-spacing:.2px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:1.5px;margin-top:3px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:#fff;font-weight:650;cursor:pointer;font-size:13px}
+button.secondary{background:#e9eefb;color:#1d3675}button.ghost{background:transparent;border:1px solid #ffffff55;color:white}button.danger{background:#feeceb;color:#a12620}button.small{padding:6px 9px;font-size:12px}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 72px)}
+nav{padding:18px 12px;background:#fff;border-right:1px solid var(--line)}
+nav button{width:100%;text-align:left;margin:3px 0;background:transparent;color:#344054;padding:12px;border-radius:9px}
+nav button.active{background:#eaf0ff;color:#173a91}
+main{padding:24px;max-width:1400px;width:100%;margin:auto}
+.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+h1{font-size:25px;margin:0}h2{font-size:17px;margin:0 0 14px}
+.sub{color:var(--muted);font-size:13px;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 2px 8px #17255408}
+.metric{font-size:26px;font-weight:800;margin-top:8px}.metric-label{font-size:12px;color:var(--muted)}
+.panel{margin-top:15px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#667085;background:#fafbfe}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#eef2ff;color:#334a9a;font-size:11px;font-weight:700}.badge.green{background:#e8f7ee;color:#137642}.badge.orange{background:#fff3df;color:#945b00}.badge.red{background:#feeceb;color:#a12620}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{font-size:12px;color:#475467;font-weight:650;display:block}
+input,select,textarea{width:100%;margin-top:5px;border:1px solid #d8deea;border-radius:8px;padding:10px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}.full{grid-column:1/-1}.formactions{display:flex;gap:8px;justify-content:flex-end;grid-column:1/-1}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar input{max-width:260px;margin:0}
+.hidden{display:none!important}.muted{color:var(--muted)}.right{text-align:right}
+.notice{background:#fff8e7;border:1px solid #f5dfa9;color:#77520b;padding:11px 13px;border-radius:10px;font-size:12px;line-height:1.5;margin:12px 0}
+dialog{border:0;border-radius:16px;padding:0;width:min(720px,calc(100% - 24px));box-shadow:0 20px 60px #10182855}
+dialog::backdrop{background:#10182888}.modalhead{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modalbody{padding:20px}.modalbody form{max-height:70vh;overflow:auto;padding:2px}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:22px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{display:flex;overflow:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}nav button{white-space:nowrap;width:auto;margin:0 3px;padding:9px 11px}main{padding:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){header{padding:14px}.brand{font-size:17px}.cards{gap:8px}.card{padding:12px}.metric{font-size:21px}form{grid-template-columns:1fr}.full,.formactions{grid-column:auto}.pagehead h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">NATRAJ DECOR STUDIO<small>BUSINESS MANAGER</small></div>
+ <div class="header-actions">
+  <button class="ghost" id="exportBtn">Export backup</button>
+  <button class="ghost" id="importBtn">Import backup</button>
+  <input type="file" id="importFile" accept="application/json" hidden>
+ </div>
+</header>
+<div class="layout">
+<nav id="nav">
+ <button class="active" data-page="dashboard">▦ Dashboard</button>
+ <button data-page="orders">▤ Orders</button>
+ <button data-page="products">▣ Products & Stock</button>
+ <button data-page="suppliers">♙ Suppliers</button>
+ <button data-page="payments">₹ Payments</button>
+ <button data-page="deliveries">➜ Deliveries</button>
+ <button data-page="reports">▥ Reports</button>
+ <button data-page="settings">⚙ Business settings</button>
+</nav>
+<main id="main"></main>
+</div>
+<footer>Natraj Decor Studio · Your records are stored on this device/browser. Export backups regularly.</footer>
+<dialog id="dlg"><div class="modalhead"><strong id="dlgTitle">Add record</strong><button class="secondary small" id="closeDlg">Close</button></div><div class="modalbody" id="dlgBody"></div></dialog>
+<script>
+const KEY='natraj_decor_v1';
+const blank=()=>({orders:[],products:[],suppliers:[],payments:[],deliveries:[],settings:{business:'Natraj Decor Studio',phone:'',address:'',currency:'₹'}});
+let db=load();
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+const $=s=>document.querySelector(s);
+const money=n=>(db.settings.currency||'₹')+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const sum=(a,f)=>a.reduce((s,x)=>s+Number(f(x)||0),0);
+function setPage(p){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render(p)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+function head(title,desc,action=''){return `<div class="pagehead"><div><h1>${title}</h1><div class="sub">${desc}</div></div>${action}</div>`}
+function btn(label,fn='openForm',type='primary'){return `<button onclick="${fn}()">${label}</button>`}
+function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||`<tr><td colspan="${headers.length}" class="empty">No records yet. Add your first record to get started.</td></tr>`}</tbody></table></div>`}
+function render(page='dashboard'){
+ const m=$('#main');
+ if(page==='dashboard'){
+  const outstanding=sum(db.orders,o=>Math.max(0,Number(o.total||0)-Number(o.paid||0)));
+  const stockValue=sum(db.products,p=>Number(p.qty||0)*Number(p.cost||0));
+  const pending=db.orders.filter(o=>!['Delivered','Cancelled'].includes(o.status)).length;
+  m.innerHTML=head('Dashboard','Overview of your business at a glance')+
+  `<div class="cards">
+   <div class="card"><div class="metric-label">Total orders</div><div class="metric">${db.orders.length}</div></div>
+   <div class="card"><div class="metric-label">Pending orders</div><div class="metric">${pending}</div></div>
+   <div class="card"><div class="metric-label">Outstanding amount</div><div class="metric">${money(outstanding)}</div></div>
+   <div class="card"><div class="metric-label">Stock value (cost)</div><div class="metric">${money(stockValue)}</div></div>
+  </div>
+  <div class="panel"><h2>Recent orders</h2>${table(['Order ID','Customer','Date','Total','Paid','Status'],db.orders.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6).map(o=>`<tr><td>${esc(o.code)}</td><td>${esc(o.customer)}</td><td>${esc(o.date)}</td><td>${money(o.total)}</td><td>${money(o.paid)}</td><td>${status(o.status)}</td></tr>`).join(''))}</div>
+  <div class="notice">Getting started: add your products and suppliers first, then create customer orders. Record every advance/payment and delivery so your reports stay accurate.</div>`;
+ }
+ if(page==='orders') renderOrders(m);
+ if(page==='products') renderProducts(m);
+ if(page==='suppliers') renderSuppliers(m);
+ if(page==='payments') renderPayments(m);
+ if(page==='deliveries') renderDeliveries(m);
+ if(page==='reports') renderReports(m);
+ if(page==='settings') renderSettings(m);
+}
+function status(s){let c=s==='Delivered'||s==='Paid'?'green':s==='Cancelled'?'red':s==='Pending'?'orange':'';return `<span class="badge ${c}">${esc(s||'Pending')}</span>`}
+function renderOrders(m){
+ m.innerHTML=head('Orders','Create customer orders and track advances, balances and status.',`<button onclick="openForm('order')">+ New order</button>`)+
+ table(['Order ID','Customer','Order date','Delivery date','Total','Paid','Balance','Status',''],db.orders.map(o=>`<tr><td>${esc(o.code)}</td><td>${esc(o.customer)}</td><td>${esc(o.date)}</td><td>${esc(o.deliveryDate||'—')}</td><td>${money(o.total)}</td><td>${money(o.paid)}</td><td>${money(Math.max(0,o.total-o.paid))}</td><td>${status(o.status)}</td><td><button class="small secondary" onclick="editRecord('order','${o.id}')">Edit</button> <button class="small danger" onclick="del('orders','${o.id}')">Delete</button></td></tr>`).join(''));
+}
+function renderProducts(m){
+ m.innerHTML=head('Products & Stock','Maintain your event equipment catalogue and stock quantity.',`<button onclick="openForm('product')">+ Add product</button>`)+
+ table(['Product','Category','SKU','Qty in stock','Unit cost','Selling price',''],db.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${esc(p.sku)}</td><td>${p.qty}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td><button class="small secondary" onclick="editRecord('product','${p.id}')">Edit</button> <button class="small danger" onclick="del('products','${p.id}')">Delete</button></td></tr>`).join(''));
+}
+function renderSuppliers(m){
+ m.innerHTML=head('Suppliers','Store supplier contacts and sourcing notes.',`<button onclick="openForm('supplier')">+ Add supplier</button>`)+
+ table(['Supplier','Contact person','Phone','Email','Address / notes',''],db.suppliers.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.contact)}</td><td>${esc(s.phone)}</td><td>${esc(s.email)}</td><td>${esc(s.notes)}</td><td><button class="small secondary" onclick="editRecord('supplier','${s.id}')">Edit</button> <button class="small danger" onclick="del('suppliers','${s.id}')">Delete</button></td></tr>`).join(''));
+}
+function renderPayments(m){
+ m.innerHTML=head('Payments','Record customer advances, balances and other receipts.',`<button onclick="openForm('payment')">+ Record payment</button>`)+
+ table(['Date','Order','Customer','Payment mode','Amount','Reference / note',''],db.payments.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(orderCode(p.orderId))}</td><td>${esc(p.customer)}</td><td>${esc(p.mode)}</td><td>${money(p.amount)}</td><td>${esc(p.note)}</td><td><button class="small danger" onclick="del('payments','${p.id}')">Delete</button></td></tr>`).join(''));
+}
+function orderCode(oid){return db.orders.find(o=>o.id===oid)?.code||'—'}
+function renderDeliveries(m){
+ m.innerHTML=head('Deliveries','Track dispatch, vehicle and delivery completion.',`<button onclick="openForm('delivery')">+ Add delivery</button>`)+
+ table(['Order','Customer','Delivery date','Transport / vehicle','Driver / contact','Status',''],db.deliveries.map(d=>`<tr><td>${esc(orderCode(d.orderId))}</td><td>${esc(d.customer)}</td><td>${esc(d.date)}</td><td>${esc(d.transport)} / ${esc(d.vehicle)}</td><td>${esc(d.driver)}</td><td>${status(d.status)}</td><td><button class="small secondary" onclick="editRecord('delivery','${d.id}')">Edit</button> <button class="small danger" onclick="del('deliveries','${d.id}')">Delete</button></td></tr>`).join(''));
+}
+function renderReports(m){
+ const revenue=sum(db.orders,o=>o.total),received=sum(db.payments,p=>p.amount),outstanding=sum(db.orders,o=>Math.max(0,o.total-o.paid));
+ const delivered=db.orders.filter(o=>o.status==='Delivered').length;
+ m.innerHTML=head('Reports','Basic business summary based on the records you enter.',`<button class="secondary" onclick="window.print()">Print report</button>`)+
+ `<div class="cards">
+ <div class="card"><div class="metric-label">Order value</div><div class="metric">${money(revenue)}</div></div>
+ <div class="card"><div class="metric-label">Payments recorded</div><div class="metric">${money(received)}</div></div>
+ <div class="card"><div class="metric-label">Outstanding balance</div><div class="metric">${money(outstanding)}</div></div>
+ <div class="card"><div class="metric-label">Delivered orders</div><div class="metric">${delivered}</div></div></div>
+ <div class="panel"><h2>Stock summary</h2>${table(['Product','Quantity','Cost value'],db.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.qty}</td><td>${money(p.qty*p.cost)}</td></tr>`).join(''))}</div>
+ <div class="panel"><h2>Important note</h2><p class="sub">This first version reports order value, recorded receipts and outstanding balances. It does not calculate net profit yet because purchase expenses, transport costs and other operating expenses need separate entry.</p></div>`;
+}
+function renderSettings(m){
+ const s=db.settings;
+ m.innerHTML=head('Business settings','Update the business details used in your records.')+`<div class="panel"><form id="settingsForm">
+ <label>Business name<input name="business" value="${esc(s.business)}"></label>
+ <label>Phone<input name="phone" value="${esc(s.phone)}"></label>
+ <label class="full">Business address<textarea name="address">${esc(s.address)}</textarea></label>
+ <label>Currency symbol<input name="currency" value="${esc(s.currency||'₹')}"></label>
+ <div class="formactions"><button>Save settings</button></div></form></div>
+ <div class="notice">Privacy: records are stored in this browser on this device. They are not automatically synced to another phone or computer. Use Export backup to keep a copy.</div>`;
+ $('#settingsForm').onsubmit=e=>{e.preventDefault();db.settings=Object.fromEntries(new FormData(e.target));save();render('settings');alert('Settings saved.')};
+}
+const schemas={
+ order:{title:'New order',collection:'orders',fields:[
+ ['code','Order number','text',()=>`NDS-${new Date().getFullYear()}-${String(db.orders.length+1).padStart(3,'0')}`],
+ ['customer','Customer / company','text'],['phone','Customer phone','tel'],['date','Order date','date',today],
+ ['deliveryDate','Required delivery date','date'],['items','Items / quantities','textarea'],['total','Order total (₹)','number'],['paid','Advance paid (₹)','number'],
+ ['status','Order status','select',['Pending','In Progress','Ready','Delivered','Cancelled']],['notes','Notes','textarea']]},
+ product:{title:'Add product',collection:'products',fields:[['name','Product name','text'],['category','Category','text'],['sku','SKU / item code','text'],['qty','Quantity in stock','number'],['cost','Purchase cost per unit (₹)','number'],['price','Selling price per unit (₹)','number'],['notes','Specifications / notes','textarea']]},
+ supplier:{title:'Add supplier',collection:'suppliers',fields:[['name','Supplier / company name','text'],['contact','Contact person','text'],['phone','Phone','tel'],['email','Email','email'],['notes','Address / products / notes','textarea']]},
+ payment:{title:'Record payment',collection:'payments',fields:[['orderId','Related order','selectOrders'],['date','Payment date','date',today],['customer','Customer name','text'],['amount','Amount received (₹)','number'],['mode','Payment mode','select',['Cash','UPI','Bank transfer','Cheque','Other']],['note','Reference / note','text']]},
+ delivery:{title:'Add delivery',collection:'deliveries',fields:[['orderId','Related order','selectOrders'],['customer','Customer name','text'],['date','Delivery date','date'],['transport','Transport company / type','text'],['vehicle','Vehicle number','text'],['driver','Driver name / contact','text'],['cost','Transport cost (₹)','number'],['status','Delivery status','select',['Planned','Dispatched','Delivered','Delayed']],['notes','Notes','textarea']]}
+};
+function openForm(type,record=null){
+ const sc=schemas[type],data=record||{},isEdit=!!record;
+ $('#dlgTitle').textContent=(isEdit?'Edit ': 'Add ')+type;
+ let fields=sc.fields.map(([name,label,kind,extra])=>{
+  let val=data[name]??(typeof extra==='function'?extra():'');
+  let input='';
+  if(kind==='selectOrders')input=`<select name="${name}"><option value="">Choose order</option>${db.orders.map(o=>`<option value="${o.id}" ${val===o.id?'selected':''}>${esc(o.code)} — ${esc(o.customer)}</option>`).join('')}</select>`;
+  else if(kind==='select')input=`<select name="${name}">${extra.map(v=>`<option ${val===v?'selected':''}>${v}</option>`).join('')}</select>`;
+  else if(kind==='textarea')input=`<textarea name="${name}">${esc(val)}</textarea>`;
+  else input=`<input name="${name}" type="${kind}" value="${esc(val)}" ${kind==='number'?'min="0" step="0.01"':''}>`;
+  return `<label class="${kind==='textarea'?'full':''}">${label}${input}</label>`;
+ }).join('');
+ $('#dlgBody').innerHTML=`<form id="recordForm">${fields}<div class="formactions"><button type="button" class="secondary" onclick="$('#dlg').close()">Cancel</button><button>Save record</button></div></form>`;
+ $('#recordForm').onsubmit=e=>{
+  e.preventDefault();let obj=Object.fromEntries(new FormData(e.target));sc.fields.forEach(f=>{if(f[2]==='number')obj[f[0]]=Number(obj[f[0]]||0)});
+  obj.id=data.id||id();
+  if(type==='order'&&!isEdit){obj.paid=Number(obj.paid||0)}
+  const arr=db[sc.collection],idx=arr.findIndex(x=>x.id===obj.id);if(idx>=0)arr[idx]=obj;else arr.unshift(obj);
+  if(type==='payment'&&obj.orderId){let o=db.orders.find(x=>x.id===obj.orderId);if(o){o.paid=Number(o.paid||0)+Number(obj.amount||0)}}
+  save();$('#dlg').close();render(currentPage);
+ };
+ $('#dlg').showModal();
+}
+let currentPage='dashboard';
+function editRecord(type,rid){let sc=schemas[type],rec=db[sc.collection].find(x=>x.id===rid);if(rec)openForm(type,rec)}
+function del(collection,rid){if(!confirm('Delete this record?'))return;db[collection]=db[collection].filter(x=>x.id!==rid);save();render(currentPage)}
+function openFormGlobal(type){openForm(type)}
+window.openForm=openFormGlobal;window.editRecord=editRecord;window.del=del;
+const oldSetPage=setPage;setPage=function(p){currentPage=p;oldSetPage(p)};
+$('#closeDlg').onclick=()=>$('#dlg').close();
+$('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='natraj-decor-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('#importBtn').onclick=()=>$('#importFile').click();
+$('#importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!confirm('Import backup and replace the records currently in this browser?'))return;db={...blank(),...data};save();render(currentPage);alert('Backup imported.')}catch(err){alert('This file is not a valid Natraj backup.')}e.target.value=''};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

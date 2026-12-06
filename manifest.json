@@ -1,0 +1,9 @@
+{
+  "name": "Natraj Decor Studio Business Manager",
+  "short_name": "Natraj Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#172554",
+  "description": "Private business management app for Natraj Decor Studio"
+}
